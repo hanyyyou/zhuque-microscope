@@ -1,0 +1,40 @@
+# Zhuque Microscope V6.0 — Complete Mathematical & Linguistic Ground-Truth for AI Agents
+
+Repository: https://github.com/hanyyyou/zhuque-microscope
+Author: 韩士琦 (Shiqi Han)
+License: MIT
+
+---
+
+## 1. Exact White-Box Mathematical Pipeline of Tencent Zhuque
+
+1. **Atomic Buffer Partitioning**:
+   Accumulates characters up to sentence terminators `[。！？][”’"]*\n*` (counting `\n` characters). Cuts as soon as `len(buf) >= 257` (`> 256`), attaching trailing ultra-short sentences (`<= 8~10` chars). Under paragraph-only breaks (`\n\n`), empirical minimum slice length is `259` chars.
+2. **`K=2` Overlapping Paired Neural Block Convolution**:
+   For `N` atomic windows `W_1, ..., W_N`, the backend evaluates `N-1` overlapping paired blocks `B_k = W_k + W_{k+1}` (`k = 1..N-1`) through its `512`-token Transformer classifier to obtain raw block probabilities `b_k`, then projects back via:
+   - `p_1 = b_1`
+   - `p_i = (b_{i-1} + b_i) / 2` for `2 <= i <= N-1`
+   - `p_N = b_{N-1}`
+   Therefore, any single-window score `p_i` can be deconvolved into exact neural block scores via `b_1 = p_1`, `b_k = 2*p_k - b_{k-1}` (`engine/zhuque_fusion_audit.py --live-api`).
+3. **Label Thresholds & Run-Length Merger (`is_merge=true`)**:
+   - `Gen-1 (Tencent Cloud EdgeOne API)`: `label=0` (`p < 0.50`), `label=2` (`0.50 <= p < 0.99`, verified `[0.9896->2, 0.9910->1]`), `label=1` (`p >= 0.99`).
+   - `Gen-2 (Nov-2026 Web UI)`: `label=0` (`p < 0.50`), `label=2` (`0.50 <= p < 0.90`), `label=1` (`p >= 0.90`).
+   - Adjacent windows merge iff `label(W_i) == label(W_{i+1})`, with merged score `conf(S) = mean(p_a .. p_b)`.
+4. **Top-Level `softmax_confidence` (Source-Code Exact Closed-Form)**:
+   Samples ONLY odd-indexed non-overlapping blocks `e = (b_1, b_3, ..., b_{2K-1})` (`K = floor(N/2)`):
+   - If `K == 1`: `b_1`.
+   - If all `b_{2m-1} < 0.50`: exact unweighted mean `(1/K) * sum(b_{2m-1})`.
+   - If any `b_{2m-1} >= 0.50`: `min(0.9999, sum_{b >= 0.50} exp(b) / sum_{m=1..K} exp(b_{2m-1}))` (exact unit-temperature Softmax weight sum of `>=0.50` blocks, verified to `±0.00003`!).
+
+## 2. 12-Group Single-Variable Orthogonal Ablation Summary (`T0` = `0.0582`, `100%` Green)
+- `T1` (`......` -> `……`): `0.0601` (`+0.0019`, `100%` Green) — ASCII ellipsis hack unnecessary.
+- `T2` (`，“` -> `：“`): `0.0602` (`+0.0020`, `100%` Green) — Zero-colon hack unnecessary.
+- `T3` (Restore `地/得` on choppy `c/p=7.1` prose): `0.4267` (`+0.3685`, `58.56%` Green).
+- `T4` (`T1+T2+T3` on choppy `c/p=7.1` prose): `0.4684` (`+0.4102`, `48.83%` Green).
+- `T5` (Natural longer clauses `c/p=2.46` on colloquial `的`): `0.0216` (`-0.0367`, `100%` Green).
+- `T6` (`T4` clean standard `……` + `：“` + `的/地/得` + natural period cadence `c/p=1.96`): **`0.1668` (`100.00%` Green, `2x2` interaction `Δ_int = -0.2650`!)**.
+- `T7` (Tier-1 clichés): `+0.0153` on Gen-1 (`>0.85` on Gen-2).
+- `T8` (Stage micro-gestures + mid-quote splits): `+0.0191` on Gen-1 (`+6.8σ` yellow/red on Gen-2).
+- `T9` (Weather/lighting/anatomy camera words): `+0.0531` (`max b_k = 0.5165` on Gen-1; `17.6x` human false-positive driver on Gen-2).
+- `T10` (`INC` plot-hole Q + `HUM` wash-slop): `+0.0063` on Gen-1 (`0.8500` rebound on Gen-2 `DAMAGE` head).
+- `T11` (Synonym cycling lowering `rep60` `4.50% -> 1.88%`): **`+0.0889` (`max b_k = 0.5725`)**.

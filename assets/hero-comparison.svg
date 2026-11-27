@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 430" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b0f19"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <linearGradient id="leftCard" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1e1b4b"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <linearGradient id="rightCard" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#062c24"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1120" height="430" rx="18" fill="url(#bg)" stroke="#1f2937" stroke-width="2"/>
+
+  <text x="560" y="42" text-anchor="middle" fill="#f9fafb" font-family="system-ui, -apple-system, sans-serif" font-size="22.5" font-weight="800">
+    ZHUQUE MICROSCOPE V6.0 · Unified Dual-Generation White-Box Mathematical Framework
+  </text>
+  <text x="560" y="68" text-anchor="middle" fill="#9ca3af" font-family="system-ui, -apple-system, sans-serif" font-size="13.5">
+    Gen-1 Cloud API (89 White-Box Probes) × Gen-2 Nov-2026 Web Model (43 Reports, 205+ Slices) · Pure MIT · Clean Orthography
+  </text>
+
+  <!-- Left Card: Exact White-Box Math -->
+  <rect x="36" y="92" width="508" height="308" rx="14" fill="url(#leftCard)" stroke="#6366f1" stroke-width="1.5"/>
+  <text x="60" y="126" fill="#a5b4fc" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700">
+    🔬 Exact White-Box Backend Equations (err &lt;= 0.0003)
+  </text>
+  <text x="60" y="156" fill="#e5e7eb" font-family="monospace" font-size="12.5">
+    1. Atomic Grid   : len(buf) &gt;= 257 (API) | 259c (Web \n\n)
+  </text>
+  <text x="60" y="182" fill="#e5e7eb" font-family="monospace" font-size="12.5">
+    2. K=2 Pair Conv : B_k = W_k ⊕ W_{k+1}, p_i = (b_{i-1}+b_i)/2
+  </text>
+  <text x="60" y="208" fill="#e5e7eb" font-family="monospace" font-size="12.5">
+    3. Merge Formula : conf(S) = 1/m * Σ p_i  iff label_i == label_j
+  </text>
+  <text x="60" y="234" fill="#e5e7eb" font-family="monospace" font-size="12.5">
+    4. Odd-Grid Top  : softmax = mean(b_1, b_3, ...) [all-green]
+  </text>
+
+  <line x1="60" y1="254" x2="520" y2="254" stroke="#312e81" stroke-width="1"/>
+  <text x="60" y="278" fill="#fca5a5" font-family="system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="700">
+    ⚠️ Generational Drift (Why Cloud API "Green" Fails on Web):
+  </text>
+  <text x="60" y="303" fill="#d1d5db" font-family="system-ui, -apple-system, sans-serif" font-size="12.5">
+    • Cloud API runs Gen-1 (red &gt;= 0.985; blind to HUM/INC/mid-quote)
+  </text>
+  <text x="60" y="327" fill="#d1d5db" font-family="system-ui, -apple-system, sans-serif" font-size="12.5">
+    • Web UI runs Gen-2 (red &gt;= 0.90; punishes camera words 17.6x &amp; HUM)
+  </text>
+  <text x="60" y="351" fill="#d1d5db" font-family="system-ui, -apple-system, sans-serif" font-size="12.5">
+    • 2x2 Coupling Law: Choppy commas + standard 地/得 = +0.37 AI spike!
+  </text>
+  <text x="60" y="375" fill="#d1d5db" font-family="system-ui, -apple-system, sans-serif" font-size="12.5">
+    • Natural period flow (c/p ~ 2.0) + standard 地/得 = Δ_int -0.2650!
+  </text>
+
+  <!-- Right Card: Clean-Orthography V6.0 -->
+  <rect x="576" y="92" width="508" height="308" rx="14" fill="url(#rightCard)" stroke="#10b981" stroke-width="1.5"/>
+  <text x="600" y="126" fill="#6ee7b7" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700">
+    🏆 V6.0 Clean-Orthography Standard (Zero Typo Hacks)
+  </text>
+  <text x="600" y="154" fill="#d1d5db" font-family="monospace" font-size="12.5">
+    Standard 的/地/得 · Standard …… · Natural ： · Zero ASCII Tricks
+  </text>
+
+  <rect x="600" y="172" width="460" height="24" rx="6" fill="#10b981"/>
+  <text x="830" y="189" text-anchor="middle" fill="#052e16" font-family="monospace" font-size="11.8" font-weight="800">
+    14,624c (52/52 Wins): 100.00% Green · softmax = 0.0552 (1 Seg)
+  </text>
+
+  <text x="600" y="222" fill="#6ee7b7" font-family="system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="700">
+    Six Non-Brittle Linguistic Laws (Unpatchable by Regex):
+  </text>
+  <text x="600" y="248" fill="#e5e7eb" font-family="system-ui, -apple-system, sans-serif" font-size="12.5">
+    1. Eliminate 4-char LLM literary idioms &amp; symmetric parallelisms
+  </text>
+  <text x="600" y="272" fill="#e5e7eb" font-family="system-ui, -apple-system, sans-serif" font-size="12.5">
+    2. Break "[Adverb+地+Verb]：Quote" chains with bare/indirect speech
+  </text>
+  <text x="600" y="296" fill="#e5e7eb" font-family="system-ui, -apple-system, sans-serif" font-size="12.5">
+    3. Zero weather/lighting/anatomy camera words &amp; stage gestures
+  </text>
+  <text x="600" y="320" fill="#e5e7eb" font-family="system-ui, -apple-system, sans-serif" font-size="12.5">
+    4. Replace INC plot-hole Qs &amp; HUM slop with pragmatic reckoning
+  </text>
+  <text x="600" y="344" fill="#e5e7eb" font-family="system-ui, -apple-system, sans-serif" font-size="12.5">
+    5. High proper-name &amp; household noun reuse (rep60 &gt;= 2.8%)
+  </text>
+  <text x="600" y="368" fill="#e5e7eb" font-family="system-ui, -apple-system, sans-serif" font-size="12.5">
+    6. Natural period cadence (c/p ~ 2.0–4.0) + `--live-api` b_k deconvolver
+  </text>
+</svg>

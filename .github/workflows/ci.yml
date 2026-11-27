@@ -1,0 +1,33 @@
+name: Zhuque Microscope CI
+
+on:
+  push:
+    branches: ["main", "master"]
+  pull_request:
+    branches: ["main", "master"]
+
+jobs:
+  verify-theorems-and-gates:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.9", "3.11", "3.12"]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Verify empirical PELT & human false-positive theorems (249 slices)
+        run: python3 benchmarks/verify_theorems.py
+
+      - name: Run unit & cross-genre regression test suite
+        run: python3 -m unittest discover -s tests -v
+
+      - name: Verify V6.0 Clean-Orthography strict pass on all clean specimens
+        run: |
+          ZHUQUE_NO_BANNER=1 python3 engine/zhuque_fusion_audit.py --strict benchmarks/specimens/seizi_v6_clean_orthography.md

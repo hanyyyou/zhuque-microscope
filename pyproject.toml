@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "zhuque-microscope"
+version = "6.0.0"
+description = "Unified Dual-Generation White-Box Mathematical Reverse-Engineering (K=2 Paired Block Convolution + L_min=257c/259c) & Clean-Orthography Verifiable Agent Skill for Tencent Zhuque AI Detection"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [
+  { name = "韩士琦 (Shiqi Han)" }
+]
+keywords = [
+  "ai-detection",
+  "stylometry",
+  "changepoint-detection",
+  "zhuque",
+  "claude-code",
+  "agent-skills",
+  "chinese-nlp",
+  "goodharts-law"
+]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Science/Research",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+  "Topic :: Text Processing :: Linguistic"
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/hanyyyou/zhuque-microscope"
+Repository = "https://github.com/hanyyyou/zhuque-microscope"
+
+[project.scripts]
+zhuque-microscope = "engine.zhuque_fusion_audit:main"
+
+[tool.setuptools.packages.find]
+include = ["engine*"]
