@@ -8,7 +8,7 @@ All notable scientific discoveries, falsifications, and engineering updates to *
 
 ### Added
 - **Exact 4-Stage White-Box Mathematical Pipeline**:
-  - Solved sentence-grid buffer cut condition $\operatorname{len}(\text{buf}) \ge 257 \iff \operatorname{len}(\text{buf}) > 2^8 = 256$ (`259c` paragraph-grid infimum on Web UI).
+  - Solved sentence-grid buffer cut condition $` \mathrm{len}(\mathrm{buf}) \ge 257 \Longleftrightarrow \mathrm{len}(\mathrm{buf}) \gt 2^8 = 256 `$ (`259c` paragraph-grid infimum on Web UI).
   - Discovered and proved **`K=2` Overlapping Paired Neural Block Convolution** ($B_k = W_k \oplus W_{k+1}$, $p_i = (b_{i-1}+b_i)/2$, closed within `±0.0003` across 18/18 multi-window sequences).
   - Proved unweighted arithmetic window mean on merged segments (`±0.00006` across 13/13 runs) and exact non-overlapping odd-grid `softmax_confidence` equations.
 - **12-Group Single-Variable Orthogonal Ablation Matrix (`T0–T11`)** & **`c/p` Response Curve**.

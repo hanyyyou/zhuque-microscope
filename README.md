@@ -22,33 +22,40 @@
 
 **Zhuque Microscope** is an empirical reverse-engineering study and deterministic verification toolkit for Tencent's **Zhuque** neural AIGC text detector—covering **both** its commercial cloud API (**Gen-1**: `@makers/zhuque-text`) and its upgraded November 25, 2026 public web detector (**Gen-2**: `matrix.tencent.com/ai-detect`).
 
-Across **89 controlled white-box API experiments** (`is_merge=false` unmerged atomic probing + 12-group orthogonal ablations + 55 closed-loop iterations) and **43 official web reports (`205+` labeled segments across 11 charting human novels)**, this project:
+Across **89+40 controlled white-box API experiments** (`is_merge=false` unmerged atomic probing + 12-group orthogonal ablations + 55 closed-loop iterations) and **43 official web reports (`205+` labeled segments across 11 charting human novels)**, this project:
 
-1. **Solves the Exact 4-Stage Backend Equations** (`L_min = 257c/259c` buffer cuts, `K=2` overlapping paired 512-token neural block convolution closed to `±0.0003`, unweighted label run-length merging closed to `±0.00006`, and odd-grid `softmax_confidence` closed to `±0.0002`);
+1. **Solves the Exact 4-Stage Backend Equations** (`L_min = 257c/259c` buffer cuts, `K=2` overlapping paired 512-token neural block convolution closed to `±0.0003`, unweighted label run-length merging closed to `±0.00006`, and odd-grid `softmax_confidence` closed to `±0.00018`);
 2. **Explains Both Industry Mysteries**: Why pure pre-LLM human novels get falsely flagged (`17.6x` sensory camera density, cross-book zero-shot `AUC = 0.835`), and why drafts passing the commercial Cloud API (`100%` Green) crash to `32.97%` or rebound to `0.8500` on the upgraded Web UI;
-3. **Eliminates Brittle Punctuation & Typo Hacks (V6.0 Clean-Orthography Standard)**: Proves that **100% standard Chinese orthography** (grammatical `的/地/得`, standard `……`, natural colons `：`) achieves **uncut single-segment `100.00%` Full-Green** across both full-length ancient suspense ([`seizi_v6_clean_orthography.md`](./benchmarks/specimens/seizi_v6_clean_orthography.md): `14,624c`, `52/52` green windows, `softmax = 0.0552`) and modern urban crime fiction ([`urban_suspense_raw_ai.md`](./benchmarks/specimens/urban_suspense_raw_ai.md) `0.9997` Pure Red $\rightarrow$ [`urban_suspense_v6_clean.md`](./benchmarks/specimens/urban_suspense_v6_clean.md) `5/5` `100.00%` Green).
+3. **Eliminates Brittle Punctuation & Typo Hacks (V6.0 Clean-Orthography Standard)**: Proves that **100% standard Chinese orthography** (grammatical `的/地/得`, standard `……`, natural colons `：`) achieves **uncut single-segment `100.00%` Full-Green** across both full-length ancient suspense ([`seizi_v6_clean_orthography.md`](./benchmarks/specimens/seizi_v6_clean_orthography.md): `14,624c`, `52/52` green windows, `softmax = 0.0552`) and modern urban crime fiction ([`urban_suspense_raw_ai.md`](./benchmarks/specimens/urban_suspense_raw_ai.md) `0.9997` Pure Red → [`urban_suspense_v6_clean.md`](./benchmarks/specimens/urban_suspense_v6_clean.md) `5/5` `100.00%` Green).
 
 ---
 
 ## Exact White-Box Backend Mathematics
 
 ### 1. Atomic Windowing & `K=2` Paired Block Convolution
-Input text is segmented at sentence terminators `[。！？][”’"]*\n*` once $\operatorname{len}(\text{buf}) \ge 257$ (`> 2^8 = 256`; `259c` infimum on paragraph-aligned Web cuts). Given $N$ atomic windows $W_1, \dots, W_N$, the backend evaluates $N-1$ overlapping paired blocks $B_k = W_k \oplus W_{k+1}$ (`<= 512` tokens) to obtain raw neural probabilities $b_1, \dots, b_{N-1}$, projecting back onto each window via:
 
-$$p_1 = b_1, \qquad p_i = \frac{b_{i-1} + b_i}{2}\quad (2 \le i \le N-1), \qquad p_N = b_{N-1}$$
+Input text is segmented at sentence terminators `[。！？][”’"]*\n*` once $` \mathrm{len}(\mathrm{buf}) \ge 257 `$ (`> 2^8 = 256`; `259c` infimum on paragraph-aligned Web cuts). Given `N` atomic windows $` W_1, \dots, W_N `$ , the backend evaluates `N - 1` overlapping paired blocks $` B_k = W_k \oplus W_{k+1} `$ (`<= 512` tokens) to obtain raw neural probabilities $` b_1, \dots, b_{N-1} `$ , projecting back onto each window via:
 
-Using the inverse recurrence $b_1 = p_1,\ b_k = 2p_k - b_{k-1}$ (`--live-api` mode), **18/18** multi-window runs satisfy $b_{N-1} = p_N$ within **`±0.0003`**.
+$$
+p_1 = b_1, \qquad p_i = \frac{b_{i-1} + b_i}{2}\quad (2 \le i \le N-1), \qquad p_N = b_{N-1}
+$$
+
+Using the inverse recurrence $` b_1 = p_1,\ b_k = 2p_k - b_{k-1} `$ (`--live-api` mode), **18/18** multi-window runs satisfy $` b_{N-1} = p_N `$ within **`±0.0003`**.
 
 ### 2. Run-Length Merger & `softmax_confidence` Operator
-- **Segment Merger (`is_merge=true`)**: Merges adjacent windows iff $\operatorname{label}(W_i) = \operatorname{label}(W_{i+1})$ (`Green < 0.50`; `Red >= 0.99` on Gen-1 API `[0.9896, 0.9910]` vs `>= 0.90` on Gen-2 Web), reporting exact unweighted mean $\operatorname{conf}(S_{a..b}) = \frac{1}{b-a+1}\sum_{i=a}^b p_i$ (**13/13** exact to `±0.00006`).
-- **Source-Code Exact `softmax_confidence` Closed-Form (`33/33` multi-window runs exact to `±0.00018`)**: Over non-overlapping odd-indexed primary blocks $\mathbf{e} = (b_1, b_3, \dots, b_{2K-1})$ ($K = \lfloor N/2 \rfloor$):
-  $$\operatorname{softmax\_confidence}(\mathbf{e}) = \begin{cases} b_1, & K = 1 \\ \dfrac{1}{K}\sum_{m=1}^K b_{2m-1}, & K \ge 2 \land \forall m,\ b_{2m-1} < 0.50 \\ \min\!\left(0.9999,\ \dfrac{\sum_{m=1}^K \mathbb{I}(b_{2m-1} \ge 0.50)\,e^{b_{2m-1}}}{\sum_{m=1}^K e^{b_{2m-1}}}\right), & K \ge 2 \land \exists\, m,\ b_{2m-1} \ge 0.50 \end{cases}$$
+
+- **Segment Merger (`is_merge=true`)**: Merges adjacent windows iff $` \mathrm{label}(W_i) = \mathrm{label}(W_{i+1}) `$ (`Green < 0.50`; `Red >= 0.99` on Gen-1 API `[0.9896, 0.9910]` vs `>= 0.90` on Gen-2 Web), reporting exact unweighted mean $` \mathrm{conf}(S_{a..b}) = \frac{1}{b-a+1}\sum_{i=a}^b p_i `$ (**13/13** exact to `±0.00006`).
+- **Source-Code Exact `softmax_confidence` Closed-Form (`33/33` multi-window runs exact to `±0.00018`)**: Over non-overlapping odd-indexed primary blocks $` \mathbf{e} = (b_1, b_3, \dots, b_{2K-1}) `$ (where $` K = \lfloor N/2 \rfloor `$ ):
+
+$$
+\text{softmax\_confidence}(\mathbf{e}) = \begin{cases} b_1, & K = 1 \\ \dfrac{1}{K}\displaystyle\sum_{m=1}^{K} b_{2m-1}, & K \ge 2 \ \land \ \forall m,\ b_{2m-1} \lt 0.50 \\ \min\!\left(0.9999,\ \dfrac{\displaystyle\sum_{m=1}^{K} \mathbb{I}(b_{2m-1} \ge 0.50)\,e^{b_{2m-1}}}{\displaystyle\sum_{m=1}^{K} e^{b_{2m-1}}}\right), & K \ge 2 \ \land \ \exists\, m,\ b_{2m-1} \ge 0.50 \end{cases}
+$$
 
 ---
 
 ## 12-Group Single-Variable Orthogonal Ablation Matrix
 
-| ID & Perturbation (on `2,758c` 10-Window Control Baseline) | $\bar{p}_{\text{atom}}$ | $\Delta\bar{p}$ | $\max(b_k)$ | `softmax` | Green % | Takeaway |
+| ID & Perturbation (on `2,758c` 10-Window Control Baseline) | $` \bar{p}_{\mathrm{atom}} `$ | $` \Delta\bar{p} `$ | $` \max(b_k) `$ | `softmax` | Green % | Takeaway |
 |---|---:|---:|---:|---:|---:|---|
 | **`T0` Baseline** | `0.0582` | `0.0000` | `0.1419` | `0.0442` | **`100.00%`** | Control reference |
 | **`T1` `......` → Standard `……`** | `0.0601` | `+0.0019` | `0.1419` | `0.0399` | **`100.00%`** | ASCII dots unnecessary |

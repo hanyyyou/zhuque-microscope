@@ -2,7 +2,7 @@
 
 > **Author**: 韩士琦 (Shiqi Han) (`https://github.com/hanyyyou/zhuque-microscope`)  
 > **License**: MIT License  
-> **Empirical Basis**: **89 controlled white-box API experiments** (`is_merge=false` & `is_merge=true`) on the Tencent Cloud EdgeOne Zhuque API (**Gen-1**) + **43 official reports (`205+` labeled segments)** across 11 charting human webnovels and 17 controlled single-source iterations on the upgraded Nov 25, 2026 Web Detector (**Gen-2**).
+> **Empirical Basis**: **89+40 controlled white-box API experiments** (`is_merge=false` & `is_merge=true`) on the Tencent Cloud EdgeOne Zhuque API (**Gen-1**) + **43 official reports (`205+` labeled segments)** across 11 charting human webnovels and 17 controlled single-source iterations on the upgraded Nov 25, 2026 Web Detector (**Gen-2**).
 
 ---
 
@@ -16,36 +16,52 @@ By combining controlled multi-model experiments on the **Gen-2 Web UI** with dir
 
 ## 2. Exact Four-Stage White-Box Mathematical Pipeline
 
-### Stage 1: Sentence/Paragraph Atomic Window Partitioning ($L_{\min} = 257\text{c} / 259\text{c}$)
+### Stage 1: Sentence/Paragraph Atomic Window Partitioning (`L_min = 257c / 259c`)
+
 The tokenizer-preprocessor accumulates input text along sentence-ending boundaries `[。！？][”’"]*\n*` (counting `\n\n` as `2` characters):
 - **Exact Threshold Proof**: Controlled boundary probes at `255c` and `256c` did not split, whereas `257c` windows split cleanly across multiple runs:
-  $$\operatorname{len}(\text{buffer}) \ge 257 \iff \operatorname{len}(\text{buffer}) > 2^8 = 256$$
-  (Under paragraph-grid `\n\n` alignment on the Web UI, rounding up to paragraph end yields empirical infimum $\min c_i = \mathbf{259\text{c}}$ across 206 non-terminal slices.)
-- **Short-Beat Attachment**: Standalone ultra-short trailing sentences ($\le 8\sim 10$ chars, e.g., `我屏住了气。\n\n`) are absorbed into the preceding window prior to evaluation.
 
-### Stage 2: `K=2` Overlapping Paired Neural Block Convolution (`18/18` Runs Exact to $\le \pm 0.0003$)
+$$
+\mathrm{len}(\mathrm{buffer}) \ge 257 \quad \Longleftrightarrow \quad \mathrm{len}(\mathrm{buffer}) \gt 2^8 = 256
+$$
+
+  (Under paragraph-grid `\n\n` alignment on the Web UI, rounding up to paragraph end yields empirical infimum `min(c_i) = 259c` across 206 non-terminal slices.)
+- **Short-Beat Attachment**: Standalone ultra-short trailing sentences (`≤ 8~10` chars, e.g., `我屏住了气。\n\n`) are absorbed into the preceding window prior to evaluation.
+
+### Stage 2: `K=2` Overlapping Paired Neural Block Convolution (`18/18` Runs Exact to `≤ ±0.0003`)
+
 Single-variable perturbations revealed a striking non-local phenomenon: modifying Window 4 while leaving Window 3 **byte-for-byte identical** shifted Window 3's reported `conf` from `0.0924` to `0.6967` (`+0.6043`). Forward-reverse order inversion proved the exact underlying architecture:
 
-Given $N$ atomic windows $W_1, W_2, \dots, W_N$, the backend concatenates adjacent pairs into $N-1$ overlapping $\le 512$-token Transformer evaluation blocks $B_k = W_k \oplus W_{k+1}\ (k = 1, \dots, N-1)$, producing raw neural probabilities $b_k \in (0, 1)$. Each atomic window's score $p_i$ is the arithmetic mean of all blocks covering it:
+Given `N` atomic windows $` W_1, W_2, \dots, W_N `$ , the backend concatenates adjacent pairs into `N - 1` overlapping `≤ 512`-token Transformer evaluation blocks $` B_k = W_k \oplus W_{k+1} `$ (`k = 1, ..., N-1`), producing raw neural probabilities $` b_k \in (0, 1) `$ . Each atomic window's score $` p_i `$ is the arithmetic mean of all blocks covering it:
 
-$$p_1 = b_1, \qquad p_i = \frac{b_{i-1} + b_i}{2} \quad (2 \le i \le N-1), \qquad p_N = b_{N-1}$$
+$$
+p_1 = b_1, \qquad p_i = \frac{b_{i-1} + b_i}{2} \quad (2 \le i \le N-1), \qquad p_N = b_{N-1}
+$$
 
-Applying the exact inverse deconvolution recurrence $b_1 = p_1,\ b_k = 2p_k - b_{k-1}$ across all **18** multi-window experiments ($N = 3 \dots 13$) satisfied the terminal boundary condition $b_{N-1} = p_N$ within **`±0.0003`** (pure 4-decimal rounding error).
+Applying the exact inverse deconvolution recurrence $` b_1 = p_1,\ b_k = 2p_k - b_{k-1} `$ across all **18** multi-window experiments (`N = 3 ... 13`) satisfied the terminal boundary condition $` b_{N-1} = p_N `$ within **`±0.0003`** (pure 4-decimal rounding error).
 
-### Stage 3: Tier Classification & Exact Run-Length Merger (`13/13` Merged Segments Exact to $\le \pm 0.00006$)
+### Stage 3: Tier Classification & Exact Run-Length Merger (`13/13` Merged Segments Exact to `≤ ±0.00006`)
+
 1. **Regime Cutoffs**:
-   - **Green (`label = 0`)**: $p_i < 0.50$ (exact bisection bracket: $(0.4989, 0.5082]$)
-   - **Yellow (`label = 2`)**: $0.50 \le p_i < \theta_{\text{red}}$
-   - **Red (`label = 1`)**: $p_i \ge \theta_{\text{red}}$, where **$\theta_{\text{red}}^{\text{Gen-1 API}} = \mathbf{0.99}$** (exact bisection bracket: $(0.9896, 0.9910]$) vs **$\theta_{\text{red}}^{\text{Gen-2 Web}} = \mathbf{0.90}$**.
+   - **Green (`label = 0`)**: $` p_i \lt 0.50 `$ (exact bisection bracket: `(0.4989, 0.5082]`)
+   - **Yellow (`label = 2`)**: $` 0.50 \le p_i \lt \theta_{\mathrm{red}} `$
+   - **Red (`label = 1`)**: $` p_i \ge \theta_{\mathrm{red}} `$ , where **Gen-1 API `θ_red = 0.99`** (exact bisection bracket: `(0.9896, 0.9910]`) vs **Gen-2 Web `θ_red = 0.90`**.
 2. **Run-Length Adjacency Merger (`is_merge=true`)**:
-   Adjacent windows merge **if and only if $\operatorname{label}(W_i) = \operatorname{label}(W_{i+1})$** (yielding `0` `Green→Green` and `0` `Yellow→Yellow` transitions across `173` Web transitions and all API runs). The merged segment score is the **exact unweighted arithmetic mean of its constituent window scores**:
-   $$\operatorname{conf}\!\left(\bigcup_{i=a}^b W_i\right) = \frac{1}{b - a + 1}\sum_{i=a}^b p_i, \qquad \operatorname{ratio\_confidence} = 1 - \frac{\sum_{i:\text{label}_i=0} c_i}{\sum_{i=1}^N c_i}$$
-   *(Note: Over large macro-blocks of uniform `~270c` windows, $\frac{1}{m}\sum p_i \approx \frac{\sum c_i p_i}{\sum c_i}$, creating the **`300c` Edge-Dilution Illusion** where a single `269c @ 0.5532` yellow window absorbed into a `12.6k` green prefix shifts the macro score by only `+0.0103`.)*
+   Adjacent windows merge **if and only if $` \mathrm{label}(W_i) = \mathrm{label}(W_{i+1}) `$** (yielding `0` `Green→Green` and `0` `Yellow→Yellow` transitions across `173` Web transitions and all API runs). The merged segment score is the **exact unweighted arithmetic mean of its constituent window scores**:
 
-### Stage 4: Source-Code Exact Closed-Form `softmax_confidence` (`33/33` Multi-Window Runs Exact to $\le \pm 0.00018$)
-The document-level `softmax_confidence` operates strictly on the **non-overlapping odd-indexed primary block vector** $\mathbf{e} = (b_1, b_3, \dots, b_{2K-1})$ ($B_1 = W_1\oplus W_2,\ B_3 = W_3\oplus W_4, \dots$, where $K = \lfloor N/2 \rfloor$, discarding trailing $W_N$ when $N \ge 3$ is odd). Whenever any odd-grid block crosses $0.50$, the backend computes a unit-temperature **Softmax weight sum** over the $\ge 0.50$ subset (explaining why the JSON field itself is named `softmax_confidence`!):
+$$
+\mathrm{conf}\!\left(\bigcup_{i=a}^b W_i\right) = \frac{1}{b - a + 1}\sum_{i=a}^b p_i, \qquad \text{ratio\_confidence} = 1 - \frac{\sum_{i:\mathrm{label}_i=0} c_i}{\sum_{i=1}^N c_i}
+$$
 
-$$\operatorname{softmax\_confidence}(\mathbf{e}) = \begin{cases} b_1, & K = 1 \\ \dfrac{1}{K}\displaystyle\sum_{m=1}^{K} b_{2m-1}, & K \ge 2 \ \land\ \forall m,\ b_{2m-1} < 0.50 \\ \min\!\left(0.9999,\ \dfrac{\displaystyle\sum_{m=1}^{K} \mathbb{I}(b_{2m-1} \ge 0.50)\,e^{b_{2m-1}}}{\displaystyle\sum_{m=1}^{K} e^{b_{2m-1}}}\right), & K \ge 2 \ \land\ \exists\, m,\ b_{2m-1} \ge 0.50 \end{cases}$$
+*(Note: Over large macro-blocks of uniform `~270c` windows, unweighted window mean approximates character-weighted mean, creating the **`300c` Edge-Dilution Illusion** where a single `269c @ 0.5532` yellow window absorbed into a `12.6k` green prefix shifts the macro score by only `+0.0103`.)*
+
+### Stage 4: Source-Code Exact Closed-Form `softmax_confidence` (`33/33` Multi-Window Runs Exact to `≤ ±0.00018`)
+
+The document-level `softmax_confidence` operates strictly on the **non-overlapping odd-indexed primary block vector** $` \mathbf{e} = (b_1, b_3, \dots, b_{2K-1}) `$ (where $` K = \lfloor N/2 \rfloor `$ , discarding trailing $` W_N `$ when `N ≥ 3` is odd). Whenever any odd-grid block crosses `0.50`, the backend computes a unit-temperature **Softmax weight sum** over the `≥ 0.50` subset (explaining why the JSON field itself is named `softmax_confidence`!):
+
+$$
+\text{softmax\_confidence}(\mathbf{e}) = \begin{cases} b_1, & K = 1 \\ \dfrac{1}{K}\displaystyle\sum_{m=1}^{K} b_{2m-1}, & K \ge 2 \ \land \ \forall m,\ b_{2m-1} \lt 0.50 \\ \min\!\left(0.9999,\ \dfrac{\displaystyle\sum_{m=1}^{K} \mathbb{I}(b_{2m-1} \ge 0.50)\,e^{b_{2m-1}}}{\displaystyle\sum_{m=1}^{K} e^{b_{2m-1}}}\right), & K \ge 2 \ \land \ \exists\, m,\ b_{2m-1} \ge 0.50 \end{cases}
+$$
 
 Across 10 controlled multi-block probes (`K = 2..5`), predictions matched live server outputs to **`±0.00003`** (e.g., `[0.7930, 0.0306] → 0.6819`, `[0.7930, 0.0306, 0.0218] → 0.5184`, `[0.7930, 0.0306, 0.0218, 0.0854] → 0.4129`, `[0.9932, 0.0232] → 0.7251`).
 
@@ -55,7 +71,7 @@ Across 10 controlled multi-block probes (`K = 2..5`), predictions matched live s
 
 Starting from a controlled 10-window (`2,758c`) full-green baseline (`T0`), each row perturbs **strictly one variable**:
 
-| ID & Single-Variable Perturbation | $N$ | $\bar{p}_{\text{atom}}$ | $\Delta \bar{p}_{\text{atom}}$ | $\max(p_i)$ | $\max(b_k)$ | `softmax` | Green % |
+| ID & Single-Variable Perturbation | `N` | $` \bar{p}_{\mathrm{atom}} `$ | $` \Delta\bar{p}_{\mathrm{atom}} `$ | $` \max(p_i) `$ | $` \max(b_k) `$ | `softmax` | Green % |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | **`T0` Baseline** | `10` | `0.0582` | `0.0000` | `0.0924` | `0.1419` | `0.0442` | **`100.00%`** |
 | **`T1` Standard Chinese Ellipsis (`...... → ……`)** | `10` | `0.0601` | `+0.0019` | `0.0951` | `0.1419` | `0.0399` | **`100.00%`** |
@@ -72,7 +88,7 @@ Starting from a controlled 10-window (`2,758c`) full-green baseline (`T0`), each
 
 ### Key Insights from the Matrix
 1. **Brittle Punctuation Myths Debunked (`T1`, `T2`)**: ASCII `......` and zero-colon rules contribute `< 0.002` and can be discarded permanently.
-2. **The `2×2` Negative Interaction Law ($\Delta_{\text{int}} = -0.2650$)**: Why did restoring grammatical `地/得` fail in `T4` (`48.83%` green) yet succeed at **`100.00%` green (`0.1668`)** in `T6`? Because **mechanical 6-char comma-chopping (`c/p = 7.1`) + formal `地/得`** looks to the Transformer like synthetic short-clause AI translationese, whereas **colloquial diction + standard `的/地/得` + natural period cadence (`c/p ≈ 1.96`)** matches native human webnovel serials (`c/p = 1.44 ~ 2.05`, `0.0006 ~ 0.04` green)!
+2. **The `2×2` Negative Interaction Law (`Δ_int = -0.2650`)**: Why did restoring grammatical `地/得` fail in `T4` (`48.83%` green) yet succeed at **`100.00%` green (`0.1668`)** in `T6`? Because **mechanical 6-char comma-chopping (`c/p = 7.1`) + formal `地/得`** looks to the Transformer like synthetic short-clause AI translationese, whereas **colloquial diction + standard `的/地/得` + natural period cadence (`c/p ≈ 1.96`)** matches native human webnovel serials (`c/p = 1.44 ~ 2.05`, `0.0006 ~ 0.04` green)!
 3. **Generational Drift Matrix (`Gen-1 Cloud API` vs `Gen-2 Web V5.0`)**:
 
 | Linguistic Dimension | Gen-1 (Tencent Cloud API) | Gen-2 (Nov-2026 Web UI) | Cross-Gen Strategy |

@@ -31,11 +31,11 @@
 
 ## II. Clean-Orthography Before / After Surgical Examples
 
-1. **Eliminating Idioms + Symmetric Parallelism (`0.8730` Yellow $\longrightarrow$ `0.0995` Deep Green with Standard `地/得/：`)**:
+1. **Eliminating Idioms + Symmetric Parallelism (`0.8730` Yellow → `0.0995` Deep Green with Standard `地/得/：`)**:
    - ❌ **Before**: `裴云舟把声音压得极低：“你的后路全断了，每一口气，每一口饭，都是侯府赏的。拓跋烈拿你当刀使，我偏要把你好好养在跟前。”`
    - ✅ **After**: `裴云舟说话的声音不高：“眼下回北燕的路早就断干净了，往后在侯府吃穿用度都归大房管。拓跋烈那边只管催着沈玉娇去送命，我这儿倒犯不着跟二弟争这一时。”`
 
-2. **Converting `INC` Plot-Hole Question into Pragmatic Reckoning (`0.5420` Yellow $\longrightarrow$ `0.1016` Green)**:
+2. **Converting `INC` Plot-Hole Question into Pragmatic Reckoning (`0.5420` Yellow → `0.1016` Green)**:
    - ❌ **Before**: `不对啊，那个送菜的货郎在京城混了十年，平时半句北燕话都不说，怎么一进大理寺底细就全招光了？`
    - ✅ **After**: `原本我还寻思着，那个送菜的货郎在京城待了那么些年，平时跟街坊说话挺稳妥的。我只当货郎那条线万无一失呢，谁能想到裴云舟的大理寺早就把货郎的底细摸得一清二楚了！`
 
