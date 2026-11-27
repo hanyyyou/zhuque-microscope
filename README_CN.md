@@ -6,6 +6,7 @@
 
 **新旧双代腾讯朱雀 AI 检测器白盒数学逆向（`K=2` 双窗神经卷积方程 · `softmax` 精确解 · 12 组正交消融矩阵）与 100% 纯净正字法 Agent Skill**
 
+[![CI](https://github.com/hanyyyou/zhuque-microscope/actions/workflows/ci.yml/badge.svg)](https://github.com/hanyyyou/zhuque-microscope/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/开源协议-MIT-10b981?style=flat-square)](./LICENSE)
 [![Version](https://img.shields.io/badge/版本-v6.0.0-6366f1?style=flat-square)](https://github.com/hanyyyou/zhuque-microscope)
 [![Python](https://img.shields.io/badge/Python-3.9%2B_%7C_零外部依赖-3b82f6?style=flat-square)](#命令行显微镜与真机-k2-反卷积定位)

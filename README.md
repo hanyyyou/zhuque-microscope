@@ -6,6 +6,7 @@
 
 **White-Box Mathematical Reverse-Engineering of Production Neural AI Text Detection (`K=2` Paired Block Convolution, Exact `softmax` Equations, 12-Group Orthogonal Ablation) & A 100% Clean-Orthography Verifiable Agent Skill**
 
+[![CI](https://github.com/hanyyyou/zhuque-microscope/actions/workflows/ci.yml/badge.svg)](https://github.com/hanyyyou/zhuque-microscope/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-10b981?style=flat-square)](./LICENSE)
 [![Version](https://img.shields.io/badge/release-v6.0.0-6366f1?style=flat-square)](https://github.com/hanyyyou/zhuque-microscope)
 [![Python](https://img.shields.io/badge/python-3.9%2B_%7C_0_dependencies-3b82f6?style=flat-square)](#cli-microscope--live-k2-deconvolver)
