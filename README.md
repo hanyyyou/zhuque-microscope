@@ -31,7 +31,18 @@ Following the **November 25, 2026** silent upgrade, Tencent's commercial cloud A
 | **Feature Space** | **1-Layer**: Syntactic token ridge (`c/p` × `地/得`) + `60c` noun reuse | **4-Layer**: Gen-1 + **Camera Clichés** + **Micro-Gestures** + **`DAMAGE` Anti-Washer** |
 | **Legacy Washers** | **Blind** (`98%–100%` Green on exclamation/question-stuffed rewrites) | **Lethal Rebound** (`100%` API-green drafts crash to **`32.97%`** or spike to **`0.8500`**!) |
 
-Below are the two separate mathematical systems we reverse-engineered for **Gen-1** and **Gen-2**.
+Below are the plug-and-play solutions for every user profile, followed by the two separate mathematical systems we reverse-engineered for **Gen-1** and **Gen-2**.
+
+---
+
+## 🚀 Plug-and-Play Solutions (Zero-Code Prompts, Human Self-Rescue & Agent CLI)
+
+| User Profile & Target Detector | Ready-to-Use Solution | Verified Benchmark |
+| :--- | :--- | :--- |
+| **🟥 Target: Nov-25 Upgraded Web Zhuque (`Gen-2` + `Gen-1` Superset)**<br>*Zero-code copy-paste prompt for Claude / DeepSeek / ChatGPT web UI* | 👉 **[Copy Gen-2 Web 100% Full-Green Master Prompt (CN)](./prompts/01_新版朱雀网页端_100%全绿终极提示词.md)** | `1` uncut segment **`100.00%` Green (`0.1016`)** on Gen-2 Web |
+| **🟦 Target: Tencent Cloud Commercial API (`Gen-1` Clean Orthography)**<br>*100% strict publication-standard `的/地/得`, `……`, and `：`* | 👉 **[Copy Gen-1 Clean-Orthography Prompt (CN)](./prompts/02_老版朱雀API_纯净正字法过检提示词.md)** | `14,624c` `52/52` windows **`100.00%` Green (`softmax = 0.0552`)** |
+| **🛡️ Falsely Flagged Pure Human Authors (No AI Rewriting)**<br>*3-minute surgical checklist to remove `17.6x` false-positive triggers* | 👉 **[Read 3-Minute Human Anti-False-Positive Checklist](./prompts/03_纯手打真人作者_3分钟防误杀自救清单.md)** | Preserves 100% dialogue & voice while clearing `K=2` neighbor bleed |
+| **💻 Developers & Coding Agents (`Claude Code` / `Cursor` / `Codex`)**<br>*Automated generate → 6-gate critic → line-level repair loop* | 👉 Install [`skills/webnovel-anti-zhuque`](./skills/webnovel-anti-zhuque/SKILL.md) + [`zhuque_fusion_audit.py`](./engine/zhuque_fusion_audit.py) | Line-exact `Lxx` diagnostics + `--live-api` `b_k` pair deconvolver |
 
 ---
 

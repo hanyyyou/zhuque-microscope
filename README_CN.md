@@ -7,7 +7,7 @@
 **腾讯朱雀 AI 检测器【老版云 API (Gen-1) × 11.25 新版网页端 (Gen-2)】双代独立数学逆向、12 组正交消融矩阵与 100% 纯净正字法 Agent Skill**
 
 [![CI](https://github.com/hanyyyou/zhuque-microscope/actions/workflows/ci.yml/badge.svg)](https://github.com/hanyyyou/zhuque-microscope/actions/workflows/ci.yml)
-[![License: MIT](https://github.com/hanyyyou/zhuque-microscope/blob/main/LICENSE)](./LICENSE)
+[![License: MIT](https://img.shields.io/badge/License-MIT-10b981?style=flat-square)](./LICENSE)
 [![Version](https://img.shields.io/badge/版本-v6.0.0-6366f1?style=flat-square)](https://github.com/hanyyyou/zhuque-microscope)
 [![Python](https://img.shields.io/badge/Python-3.11%2B_%7C_零外部依赖-3b82f6?style=flat-square)](#命令行显微镜与真机-k2-反卷积定位)
 [![Agent Skills](https://img.shields.io/badge/Agent_Skills-Claude_Code_%7C_Cursor_%7C_Codex-f59e0b?style=flat-square)](#一分钟安装-agent-skill)
@@ -32,6 +32,21 @@
 | **对旧洗稿偏方的反应** | **完全免疫**（塞感叹词、刷反问、句中腰斩照样给 `98%~100%` 绿） | **精准反杀**（旧版 `100%` 绿稿直接跌至 **`32.97%`**，加感叹弹幕反飙 **`0.8500`**！） |
 
 > **一句话看懂行业乱象**：第三方洗稿工具调的是**老版 API（Gen-1）**给你测出“98% 假绿”，发给编辑上**新版网页端（Gen-2）**一查直接满屏标黄标红；而十年前的纯手打老书之所以躺枪，是因为踩中了 **Gen-2 新增的“天气/光影/五官微距镜头词”惩罚层（误杀段密度是全绿真人书的 `17.6` 倍）**！
+
+---
+
+## 🚀 开箱即用：新旧双版本解决方案直达入口（会代码 / 不会代码都能直接用！）
+
+无论你是**纯手打作者**、**用网页版 DeepSeek/Claude/ChatGPT 的创作者**，还是**用 Claude Code / Cursor 的开发者**，本仓库均已针对老版与新版备好现成可用的解决方案：
+
+| 你的身份与目标场景 | 直接可用的解决方案入口 | 实测验证效果 |
+| :--- | :--- | :--- |
+| **🟥 要过 11.25 新版朱雀网页端（最严标准，同时兼容老版）**<br>*适合只用网页聊天框、不敲代码的创作者* | 👉 **[点此复制《新版网页端 100% 全绿终极提示词》](./prompts/01_新版朱雀网页端_100%全绿终极提示词.md)** | 新版网页真机一刀未切 **`100.00%` 全绿 (`0.1016`)** |
+| **🟦 要过老版朱雀云 API / 常规平台审稿（100% 出版级规范`的地得`）**<br>*适合对严格书面正字法与标点规范有要求的场景* | 👉 **[点此复制《老版 API 纯净正字法过检提示词》](./prompts/02_老版朱雀API_纯净正字法过检提示词.md)** | 官方 API 1.46万字 `52/52` 窗 **`100.00%` 全绿 (`0.0552`)** |
+| **🛡️ 纯手打真人作者被冤枉标黄（不用 AI 改文，自己微调）**<br>*3 分钟精准拔除误伤词，不删对话不毁文风* | 👉 **[点此查看《纯手打作者 3 分钟防误杀自救清单》](./prompts/03_纯手打真人作者_3分钟防误杀自救清单.md)** | 拔除 `17.6x` 镜头词与 `300c` 邻窗连坐隐患即刻回绿 |
+| **💻 程序员 / AI Agent 重度用户（自动化六道硬闸门闭环）**<br>*支持 Claude Code / Cursor / Codex 自动改稿验分直到 `PASS`* | 👉 装入 [`skills/webnovel-anti-zhuque`](./skills/webnovel-anti-zhuque/SKILL.md) + 本地 [`zhuque_fusion_audit.py`](./engine/zhuque_fusion_audit.py) | 毫秒级精确报行号 `Lxx` + `--live-api` 反卷积抓真凶块 |
+
+---
 
 下面分别给出我们实测破译的 **【老版 Gen-1 完整数学方程组】** 与 **【新版 Gen-2 完整数学方程组】**。
 
