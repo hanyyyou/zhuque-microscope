@@ -64,6 +64,22 @@ $$
 
 *(受控探针验证：`[0.7930, 0.0306] → 0.6819` 误差 `0.00003`；`[0.7930, 0.0306, 0.0218] → 0.5184` 误差 `0.00000`；`[0.7930, 0.0306, 0.0218, 0.0854] → 0.4129` 误差 `-0.00001`；正反序完全对称不变！)*
 
+### 方程 5：11.25 新版网页端（Gen-2）独立升级方程组（四层判别空间 × 受约束 PELT 合并）
+
+与上述 **老版 Gen-1（当前腾讯云 API）** 单层句法判别器不同，11.25 上新的 **新版 Gen-2（公开网页端 `matrix.tencent.com/ai-detect`）** 独立采用以下两套方程：
+
+1. **新版四层叠加判别方程 $` p^{\mathrm{Gen2}}(W) `$**（在 Gen-1 地基上新增三大惩罚头）：
+
+$$
+p^{\mathrm{Gen2}}(W) = \sigma\!\Big(\underbrace{z^{\mathrm{Gen1}}(W)}_{\text{第1层：句法脊线与复现率}} + \underbrace{\gamma_{\mathrm{cam}}\,D_{\mathrm{cam}} + \gamma_{\mathrm{act}}\,(D_{\mathrm{act}} + I_{\mathrm{mid\_q}})}_{\text{第2层：影视镜头词与句中腰斩微动作}} + \underbrace{\gamma_{\mathrm{inc}}\,I_{\mathrm{INC}} + \gamma_{\mathrm{hum}}\,D_{\mathrm{HUM}}}_{\text{第3层：DAMAGE反洗稿与补漏反问头}} + \underbrace{\gamma_{\mathrm{prop}}\,H_{\mathrm{props/100}}}_{\text{第4层：259c微窗独立道具拥挤熵}}\Big)
+$$
+
+2. **新版自然段受约束 PELT 变点合并与线性守恒方程**（红线收紧至 `0.90`，最小段尾网格 `L_min = 259c`）：
+
+$$
+\Delta\mathcal{E}(W_1, W_2) = \frac{c_1 c_2}{c_1 + c_2}\left(\bar{p}_{W_1}^{\mathrm{Gen2}} - \bar{p}_{W_2}^{\mathrm{Gen2}}\right)^2 \gt \lambda, \qquad S(A \cup B) = \frac{c_A S(A) + c_B S(B)}{c_A + c_B}
+$$
+
 ---
 
 ## 三、 12 组单变量正交消融矩阵与 `2×2` 负耦合破局定律

@@ -65,6 +65,18 @@ $$
 
 Across 10 controlled multi-block probes (`K = 2..5`), predictions matched live server outputs to **`±0.00003`** (e.g., `[0.7930, 0.0306] → 0.6819`, `[0.7930, 0.0306, 0.0218] → 0.5184`, `[0.7930, 0.0306, 0.0218, 0.0854] → 0.4129`, `[0.9932, 0.0232] → 0.7251`).
 
+### Stage 5: Nov 25, 2026 Upgraded Web Model (`Gen-2`) Separate Equation System
+
+Whereas **Model I (`Gen-1` Cloud API)** relies on single-layer syntactic ridge + noun reuse scoring (`Red >= 0.99`), the **Nov-25 Upgraded Web UI (`Gen-2`)** introduces a separate **4-Layer Coupled Discriminator** and **Paragraph-Aligned Constrained-PELT Merger** (`L_min = 259c`, `Red >= 0.90`):
+
+$$
+p^{\mathrm{Gen2}}(W) = \sigma\!\Big(\underbrace{z^{\mathrm{Gen1}}(W)}_{\text{Layer 1: Syntax & Reuse}} + \underbrace{\gamma_{\mathrm{cam}}\,D_{\mathrm{cam}} + \gamma_{\mathrm{act}}\,(D_{\mathrm{act}} + I_{\mathrm{mid\_q}})}_{\text{Layer 2: Camera Filter & Micro-Gestures}} + \underbrace{\gamma_{\mathrm{inc}}\,I_{\mathrm{INC}} + \gamma_{\mathrm{hum}}\,D_{\mathrm{HUM}}}_{\text{Layer 3: DAMAGE Anti-Washer & INC Qs}} + \underbrace{\gamma_{\mathrm{prop}}\,H_{\mathrm{props/100}}}_{\text{Layer 4: 259c Prop Entropy}}\Big)
+$$
+
+$$
+\Delta\mathcal{E}(W_1, W_2) = \frac{c_1 c_2}{c_1 + c_2}\left(\bar{p}_{W_1}^{\mathrm{Gen2}} - \bar{p}_{W_2}^{\mathrm{Gen2}}\right)^2 \gt \lambda, \qquad S(A \cup B) = \frac{c_A S(A) + c_B S(B)}{c_A + c_B}
+$$
+
 ---
 
 ## 3. Single-Variable Orthogonal Ablation Matrix & The `2×2` Interaction Breakthrough
