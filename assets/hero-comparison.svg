@@ -4,93 +4,91 @@
       <stop offset="0%" stop-color="#0b0f19"/>
       <stop offset="100%" stop-color="#111827"/>
     </linearGradient>
-    <linearGradient id="leftCard" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#1e1b4b"/>
+    <linearGradient id="gen1Card" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#172554"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="gen2Card" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#3b0712"/>
       <stop offset="100%" stop-color="#111827"/>
     </linearGradient>
-    <linearGradient id="rightCard" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#062c24"/>
-      <stop offset="100%" stop-color="#0f172a"/>
+    <linearGradient id="v6Bar" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#065f46"/>
+      <stop offset="100%" stop-color="#047857"/>
     </linearGradient>
   </defs>
 
   <rect width="1120" height="430" rx="18" fill="url(#bg)" stroke="#1f2937" stroke-width="2"/>
 
-  <text x="560" y="42" text-anchor="middle" fill="#f9fafb" font-family="system-ui, -apple-system, sans-serif" font-size="22.5" font-weight="800">
-    ZHUQUE MICROSCOPE V6.0 · Unified Dual-Generation White-Box Mathematical Framework
+  <text x="560" y="40" text-anchor="middle" fill="#f9fafb" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="800">
+    ZHUQUE MICROSCOPE V6.0 · Dual-Generation White-Box Mathematical Architecture
   </text>
-  <text x="560" y="68" text-anchor="middle" fill="#9ca3af" font-family="system-ui, -apple-system, sans-serif" font-size="13.5">
-    Gen-1 Cloud API (89 White-Box Probes) × Gen-2 Nov-2026 Web Model (43 Reports, 205+ Slices) · Pure MIT · Clean Orthography
-  </text>
-
-  <!-- Left Card: Exact White-Box Math -->
-  <rect x="36" y="92" width="508" height="308" rx="14" fill="url(#leftCard)" stroke="#6366f1" stroke-width="1.5"/>
-  <text x="60" y="126" fill="#a5b4fc" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700">
-    🔬 Exact White-Box Backend Equations (err &lt;= 0.0003)
-  </text>
-  <text x="60" y="156" fill="#e5e7eb" font-family="monospace" font-size="12.5">
-    1. Atomic Grid   : len(buf) &gt;= 257 (API) | 259c (Web \n\n)
-  </text>
-  <text x="60" y="182" fill="#e5e7eb" font-family="monospace" font-size="12.5">
-    2. K=2 Pair Conv : B_k = W_k ⊕ W_{k+1}, p_i = (b_{i-1}+b_i)/2
-  </text>
-  <text x="60" y="208" fill="#e5e7eb" font-family="monospace" font-size="12.5">
-    3. Merge Formula : conf(S) = 1/m * Σ p_i  iff label_i == label_j
-  </text>
-  <text x="60" y="234" fill="#e5e7eb" font-family="monospace" font-size="12.5">
-    4. Odd-Grid Top  : softmax = mean(b_1, b_3, ...) [all-green]
+  <text x="560" y="65" text-anchor="middle" fill="#9ca3af" font-family="system-ui, -apple-system, sans-serif" font-size="13.5">
+    Model I: Legacy Cloud API (Gen-1 · 129 White-Box Probes)  vs  Model II: Nov-2026 Upgraded Web UI (Gen-2 · 43 Reports, 205+ Slices)
   </text>
 
-  <line x1="60" y1="254" x2="520" y2="254" stroke="#312e81" stroke-width="1"/>
-  <text x="60" y="278" fill="#fca5a5" font-family="system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="700">
-    ⚠️ Generational Drift (Why Cloud API "Green" Fails on Web):
+  <!-- Left Card: Model I (Gen-1 Old Cloud API) -->
+  <rect x="36" y="86" width="508" height="248" rx="14" fill="url(#gen1Card)" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="58" y="118" fill="#93c5fd" font-family="system-ui, -apple-system, sans-serif" font-size="15.5" font-weight="700">
+    🟦 Model I · Legacy Zhuque (Gen-1: Live Cloud API)
   </text>
-  <text x="60" y="303" fill="#d1d5db" font-family="system-ui, -apple-system, sans-serif" font-size="12.5">
-    • Cloud API runs Gen-1 (red &gt;= 0.985; blind to HUM/INC/mid-quote)
+  <text x="58" y="146" fill="#e5e7eb" font-family="monospace" font-size="12.2">
+    • Cut Floor : Sentence-end len(buf) &gt;= 257 (&gt; 256)
   </text>
-  <text x="60" y="327" fill="#d1d5db" font-family="system-ui, -apple-system, sans-serif" font-size="12.5">
-    • Web UI runs Gen-2 (red &gt;= 0.90; punishes camera words 17.6x &amp; HUM)
+  <text x="58" y="170" fill="#e5e7eb" font-family="monospace" font-size="12.2">
+    • K=2 Conv  : B_k = W_k ⊕ W_{k+1}, p_i = (b_{i-1}+b_i)/2
   </text>
-  <text x="60" y="351" fill="#d1d5db" font-family="system-ui, -apple-system, sans-serif" font-size="12.5">
-    • 2x2 Coupling Law: Choppy commas + standard 地/得 = +0.37 AI spike!
+  <text x="58" y="194" fill="#e5e7eb" font-family="monospace" font-size="12.2">
+    • Merger    : Same-label run-length mean (Red &gt;= 0.99)
   </text>
-  <text x="60" y="375" fill="#d1d5db" font-family="system-ui, -apple-system, sans-serif" font-size="12.5">
-    • Natural period flow (c/p ~ 2.0) + standard 地/得 = Δ_int -0.2650!
+  <text x="58" y="218" fill="#e5e7eb" font-family="monospace" font-size="12.2">
+    • Softmax   : Odd-grid Σ_{b&gt;=0.5} exp(b) / Σ exp(b)
   </text>
-
-  <!-- Right Card: Clean-Orthography V6.0 -->
-  <rect x="576" y="92" width="508" height="308" rx="14" fill="url(#rightCard)" stroke="#10b981" stroke-width="1.5"/>
-  <text x="600" y="126" fill="#6ee7b7" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700">
-    🏆 V6.0 Clean-Orthography Standard (Zero Typo Hacks)
+  <line x1="58" y1="236" x2="522" y2="236" stroke="#1e3a8a" stroke-width="1"/>
+  <text x="58" y="260" fill="#bfdbfe" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="600">
+    1-Layer Discriminator (Blind to Gen-2 Traps!):
   </text>
-  <text x="600" y="154" fill="#d1d5db" font-family="monospace" font-size="12.5">
-    Standard 的/地/得 · Standard …… · Natural ： · Zero ASCII Tricks
+  <text x="58" y="284" fill="#d1d5db" font-family="system-ui, -apple-system, sans-serif" font-size="12">
+    Checks only syntactic ridge (c/p × 地/得) + 60c noun reuse.
   </text>
-
-  <rect x="600" y="172" width="460" height="24" rx="6" fill="#10b981"/>
-  <text x="830" y="189" text-anchor="middle" fill="#052e16" font-family="monospace" font-size="11.8" font-weight="800">
-    14,624c (52/52 Wins): 100.00% Green · softmax = 0.0552 (1 Seg)
+  <text x="58" y="308" fill="#fca5a5" font-family="system-ui, -apple-system, sans-serif" font-size="12">
+    ⚠️ Gives 98–100% "False Green" to camera clichés &amp; HUM wash-slop!
   </text>
 
-  <text x="600" y="222" fill="#6ee7b7" font-family="system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="700">
-    Six Non-Brittle Linguistic Laws (Unpatchable by Regex):
+  <!-- Right Card: Model II (Gen-2 Nov-2026 Web UI) -->
+  <rect x="576" y="86" width="508" height="248" rx="14" fill="url(#gen2Card)" stroke="#f43f5e" stroke-width="1.5"/>
+  <text x="598" y="118" fill="#fda4af" font-family="system-ui, -apple-system, sans-serif" font-size="15.5" font-weight="700">
+    🟥 Model II · Upgraded Zhuque (Gen-2: Nov-25 Web UI)
   </text>
-  <text x="600" y="248" fill="#e5e7eb" font-family="system-ui, -apple-system, sans-serif" font-size="12.5">
-    1. Eliminate 4-char LLM literary idioms &amp; symmetric parallelisms
+  <text x="598" y="146" fill="#e5e7eb" font-family="monospace" font-size="12.2">
+    • Cut Floor : Paragraph \n\n grid, L_min = 259c (+2c)
   </text>
-  <text x="600" y="272" fill="#e5e7eb" font-family="system-ui, -apple-system, sans-serif" font-size="12.5">
-    2. Break "[Adverb+地+Verb]：Quote" chains with bare/indirect speech
+  <text x="598" y="170" fill="#e5e7eb" font-family="monospace" font-size="12.2">
+    • PELT Split: 0 same-tier cuts; ΔE = c1*c2/(c1+c2)*Δp² &gt; λ
   </text>
-  <text x="600" y="296" fill="#e5e7eb" font-family="system-ui, -apple-system, sans-serif" font-size="12.5">
-    3. Zero weather/lighting/anatomy camera words &amp; stage gestures
+  <text x="598" y="194" fill="#e5e7eb" font-family="monospace" font-size="12.2">
+    • Dilution  : S(A∪B) = (c_A*S_A + c_B*S_B)/(c_A+c_B), Red &gt;= 0.90
   </text>
-  <text x="600" y="320" fill="#e5e7eb" font-family="system-ui, -apple-system, sans-serif" font-size="12.5">
-    4. Replace INC plot-hole Qs &amp; HUM slop with pragmatic reckoning
+  <text x="598" y="218" fill="#e5e7eb" font-family="monospace" font-size="12.2">
+    • 4-Layer p : σ(z_Gen1 + γ_cam*Cam + γ_act*Act + γ_hum*HUM + γ_prop*H)
   </text>
-  <text x="600" y="344" fill="#e5e7eb" font-family="system-ui, -apple-system, sans-serif" font-size="12.5">
-    5. High proper-name &amp; household noun reuse (rep60 &gt;= 2.8%)
+  <line x1="598" y1="236" x2="1062" y2="236" stroke="#881337" stroke-width="1"/>
+  <text x="598" y="260" fill="#fecdd3" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="600">
+    Three New Heads Added on Nov 25, 2026:
   </text>
-  <text x="600" y="368" fill="#e5e7eb" font-family="system-ui, -apple-system, sans-serif" font-size="12.5">
-    6. Natural period cadence (c/p ~ 2.0–4.0) + `--live-api` b_k deconvolver
+  <text x="598" y="284" fill="#d1d5db" font-family="system-ui, -apple-system, sans-serif" font-size="12">
+    • Weather/Anatomy Camera (17.6x in human FPs, AUC=0.835) + Micro-Act
+  </text>
+  <text x="598" y="308" fill="#fca5a5" font-family="system-ui, -apple-system, sans-serif" font-size="12">
+    • DAMAGE Anti-Washer (HUM/INC spikes 0.54 -&gt; 0.85) + Prop Entropy (r=0.77)
+  </text>
+
+  <!-- Bottom Unified Banner -->
+  <rect x="36" y="350" width="1048" height="58" rx="12" fill="url(#v6Bar)" stroke="#10b981" stroke-width="1.5"/>
+  <text x="560" y="375" text-anchor="middle" fill="#ecfdf5" font-family="system-ui, -apple-system, sans-serif" font-size="14.5" font-weight="800">
+    🏆 V6.0 Intersection Solution (Passes BOTH Gen-1 API &amp; Gen-2 Web with 100% Clean Standard 的/地/得 · …… · ：)
+  </text>
+  <text x="560" y="397" text-anchor="middle" fill="#a7f3d0" font-family="monospace" font-size="12.5">
+    Ancient Novel 14,624c: 52/52 Windows Green (1 Seg, softmax=0.0552)  |  Modern Crime 1,576c: 0.9997 Red -&gt; 5/5 Green (100.00%)
   </text>
 </svg>
